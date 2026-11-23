@@ -58,9 +58,15 @@ def filter_tasks(tasks, status=None, priority=None):
     return result
 
 def sort_tasks(tasks, key="created_at", reverse=False):
+    def get_priority_weight(task):
+        return PRIORITY_ORDER[task["priority"]]
+
+    def get_field_value(task):
+        return task[key]
+        
     if key == "priority":
-        return sorted(tasks, key=lambda t: PRIORITY_ORDER[t["priority"]], reverse=reverse)
-    return sorted(tasks, key=lambda t: t[key], reverse=reverse)
+        return sorted(tasks, key=get_priority_weight, reverse=reverse)
+    return sorted(tasks, key=get_field_value, reverse=reverse)
 
 def change_status(tasks, task_id, new_status):
     for task in tasks:
